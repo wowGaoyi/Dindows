@@ -1,4 +1,4 @@
-\# Dindows Fenium - v0.1
+\# Dindows - v0.1
 
 一个由 11 岁开发者纯汇编（NASM）手搓的 16 位实模式引导扇区操作系统。
 
