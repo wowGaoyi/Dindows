@@ -24,7 +24,7 @@
 
 
 
-\# Dindows Fenium - v0.1
+\# Dindows - v0.1
 
 
 
