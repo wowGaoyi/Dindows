@@ -1,0 +1,25 @@
+## Dindows v0.2 — 16 位实模式 Shell / 16-bit Real-Mode Shell
+
+Dindows v0.2 是一个使用 NASM 汇编编写的 16 位 BIOS 启动扇区与交互式 Shell。本版本在 v0.1 的基础上增加了多个内置命令，让命令行操作更加实用。
+
+Dindows v0.2 is a 16-bit BIOS boot-sector shell written in NASM assembly. Building on v0.1, this release adds several built-in commands for a more useful command-line experience.
+
+### 新增命令 / Commands
+
+- `help` — 显示可用命令 / List available commands
+- `clear` — 清屏 / Clear the screen
+- `echo <文本>` — 输出文本 / Print text
+- `ver` — 显示系统版本 / Display the system version
+
+Shell 支持键盘输入和退格编辑，并通过 BIOS 中断处理键盘输入与文本显示。
+
+The shell supports keyboard input and backspace editing, using BIOS interrupts for keyboard input and text output.
+
+> **注意：** 此 v0.2 启动扇区版本运行于 16 位实模式，与后续的 32 位和 64 位版本分开。  
+> **Note:** This v0.2 boot-sector build runs in 16-bit real mode and is separate from the later 32-bit and 64-bit versions.
+
+### 编译与运行 / Build and run
+
+```sh
+nasm -f bin v0.2/boot.asm -o dindows-v0.2.img
+qemu-system-i386 -drive format=raw,file=dindows-v0.2.img
